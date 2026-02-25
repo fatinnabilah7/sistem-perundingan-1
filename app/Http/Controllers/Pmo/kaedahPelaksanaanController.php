@@ -31,7 +31,7 @@ class KaedahPelaksanaanController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'Kaedah_Plksnaan' => 'required|string|max:255|unique:spp_kaedah_pelaksanaan',
+            'Kaedah_Plksnaan' => 'required|string|unique:spp_kaedah_pelaksanaan',
             'Keterangan' => 'required|string',
         ]);
 
@@ -57,7 +57,7 @@ class KaedahPelaksanaanController extends Controller
     public function update(Request $request, SppKaedahPelaksanaan $kaedahPelaksanaan)
     {
         $request->validate([
-            'Kaedah_Plksnaan' => 'required|string|max:255|unique:spp_kaedah_pelaksanaan,Kaedah_Plksnaan,' . $kaedahPelaksanaan->ID_Kaedah . ',ID_Kaedah',
+            'Kaedah_Plksnaan' => 'required|string|unique:spp_kaedah_pelaksanaan,Kaedah_Plksnaan,' . $kaedahPelaksanaan->ID_Kaedah . ',ID_Kaedah',
             'Keterangan' => 'required|string',
         ]);
 
@@ -77,7 +77,8 @@ class KaedahPelaksanaanController extends Controller
         try {
             $kaedahPelaksanaan->delete();
             return redirect()->route('pmo.senggara.kaedah-pelaksanaan.index')->with('success', 'Kaedah Pelaksanaan berjaya dihapus.');
-        } catch (\Exception $e) {
+        }
+        catch (\Exception $e) {
             return back()->withErrors(['error' => 'Gagal menghapus rekod. Rekod mungkin sedang digunakan.']);
         }
     }

@@ -73,9 +73,9 @@
                                         </div>
 
                                     <div>
-                                        <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Tarikh Permohonan</label>
-                                        <div class="font-bold text-gray-900 uppercase">{{ date('d/m/Y') }}</div>
-                                        <input type="hidden" name="tarikh_mohon" value="{{ date('Y-m-d') }}">
+                                        <label for="tarikh_mohon" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Tarikh Permohonan</label>
+                                        <input type="date" id="tarikh_mohon" name="tarikh_mohon" value="{{ date('Y-m-d') }}" 
+                                            class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 border-indigo-300 text-sm font-bold text-gray-900 uppercase">
                                     </div>
                                 </div>
 

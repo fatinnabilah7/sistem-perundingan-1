@@ -72,12 +72,22 @@
                                     <input type="text" value="{{ strtoupper($permohonan->agensi) }}" class="mt-1 block w-full text-sm text-gray-800 bg-blue-100 border border-gray-100 rounded-md px-3 py-2 uppercase" disabled>
                                 </div>
 
-                            <div>
+                        <div>
                             <label class="block text-sm font-bold text-gray-700 uppercase">Tarikh Mohon</label>
-                            <input type="text"
-                                value="{{ $permohonan->tarikh_mohon ? \Carbon\Carbon::parse($permohonan->tarikh_mohon)->format('d/m/Y') : 'N/A' }}"
-                                class="mt-1 block w-full text-sm text-gray-800 bg-blue-100 border border-gray-100 rounded-md px-3 py-2 uppercase"
-                                disabled>
+                            
+                            <div x-show="!isEditing || isPmoResponded">
+                                <input type="text"
+                                    value="{{ $permohonan->tarikh_mohon ? \Carbon\Carbon::parse($permohonan->tarikh_mohon)->format('d/m/Y') : 'N/A' }}"
+                                    class="mt-1 block w-full text-sm text-gray-800 bg-blue-100 border border-gray-100 rounded-md px-3 py-2 uppercase"
+                                    disabled>
+                            </div>
+
+                            <div x-show="isEditing && !isPmoResponded" x-cloak>
+                                <input type="date" name="tarikh_mohon"
+                                    value="{{ $permohonan->tarikh_mohon ? \Carbon\Carbon::parse($permohonan->tarikh_mohon)->format('Y-m-d') : date('Y-m-d') }}"
+                                    class="mt-1 block w-full text-sm text-gray-800 bg-white border-2 border-gray-400 rounded-md px-3 py-2 uppercase"
+                                    :disabled="!isEditing || isPmoResponded">
+                            </div>
                         </div>
                     </div>
                     </div>

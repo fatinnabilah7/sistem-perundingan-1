@@ -38,9 +38,9 @@ class kategoripermohonanController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'kategori_permohonan' => 'required|string|max:255|unique:spp_kategori_permohonan',
+            'kategori_permohonan' => 'required|string|unique:spp_kategori_permohonan',
             'definisi' => 'required|string',
-            'kaedah_pelaksanaan' => 'required|string|max:255',
+            'kaedah_pelaksanaan' => 'required|string',
         ]);
 
         SppKategoriPermohonan::create([
@@ -58,7 +58,7 @@ class kategoripermohonanController extends Controller
      * @param  \App\Models\SppKategoriPermohonan  $kategori-permohonan
      * @return \Illuminate\View\View
      */
-       public function edit(SppKategoriPermohonan $kategori_permohonan)
+    public function edit(SppKategoriPermohonan $kategori_permohonan)
     {
         // Route-model binding secara automatik mencari rekod.
         // Variabel $kategori_permohonan kini tersedia untuk dihantar ke view.
@@ -77,9 +77,9 @@ class kategoripermohonanController extends Controller
     public function update(Request $request, SppKategoriPermohonan $kategori_permohonan)
     {
         $request->validate([
-            'kategori_permohonan' => 'required|string|max:255|unique:spp_kategori_permohonan,kategori_permohonan,' . $kategori_permohonan->id,
+            'kategori_permohonan' => 'required|string|unique:spp_kategori_permohonan,kategori_permohonan,' . $kategori_permohonan->id,
             'definisi' => 'required|string',
-            'kaedah_pelaksanaan' => 'required|string|max:255',
+            'kaedah_pelaksanaan' => 'required|string',
         ]);
 
         $kategori_permohonan->update([
@@ -101,9 +101,9 @@ class kategoripermohonanController extends Controller
         try {
             $kategoripermohonan->delete();
             return redirect()->route('pmo.senggara.kategori-permohonan.index')->with('success', 'Kategori berjaya dihapus.');
-        } catch (\Exception $e) {
+        }
+        catch (\Exception $e) {
             return back()->withErrors(['error' => 'Gagal menghapus kategori. Rekod mungkin sedang digunakan.']);
         }
     }
 }
-

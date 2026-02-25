@@ -93,10 +93,10 @@
             </div>
             <!-- TARIKH PEROMOHONAN -->
             <div class="p-4 space-y-4">
-                <label class="block text-sm font-bold text-gray-600 uppercase">Tarikh Permohonan</label>
-                <div class="mt-1 block w-full rounded-md border border-gray-500 bg-white px-3 py-2 text-sm text-gray-900
-                                    shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-500 focus:ring-opacity-50 uppercase">{{ date('d/m/Y') }}</div>
-                <input type="hidden" name="tarikh_mohon" value="{{ date('Y-m-d') }}">
+                <label for="tarikh_mohon" class="block text-sm font-bold text-gray-600 uppercase">Tarikh Permohonan</label>
+                <input type="date" id="tarikh_mohon" name="tarikh_mohon" value="{{ date('Y-m-d') }}" 
+                    class="mt-1 block w-full rounded-md border border-gray-500 bg-white px-3 py-2 text-sm text-gray-900
+                    shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-500 focus:ring-opacity-50 uppercase">
             </div>
         </div>
 
