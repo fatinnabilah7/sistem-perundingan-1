@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\Pivot;
+
+class SppPersonelPermohonan extends Pivot
+{
+    use HasFactory;
+
+    protected $table = 'spp_personel_permohonan';
+    public $timestamps = false;
+
+    protected $fillable = [
+        'id_personnel',
+        'id_permohonan',
+        'skop_id',
+    ];
+
+  public function personel()
+{
+    return $this->belongsToMany(SppPersonel::class, 'spp_personel_permohonan', 'id_permohonan', 'id_personnel')
+                ->using(SppPersonelPermohonan::class)
+                ->withPivot('skop_id');
+}
+
+    public function permohonan()
+    {
+        return $this->belongsTo(SppPermohonan::class, 'id_permohonan', 'id');
+    }
+
+    public function skop()
+    {
+        return $this->belongsTo(SppKategoriPerkhidmatan::class, 'skop_id', 'id');
+    }
+
+    
+}

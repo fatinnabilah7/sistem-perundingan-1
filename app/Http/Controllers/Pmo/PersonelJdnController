@@ -1,0 +1,105 @@
+<?php
+
+namespace App\Http\Controllers\Pmo;
+
+use App\Http\Controllers\Controller;
+use App\Models\SppPersonel;
+use Illuminate\Http\Request;
+
+class PersonelController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\View\View
+     */
+    public function index()
+    {
+        $personelList = SppPersonel::orderBy('nama', 'asc')->get();
+        return view('pmo.senggara.personel.index', compact('personelList'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\View\View
+     */
+    public function create()
+    {
+        return view('pmo.senggara.personel.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'nama' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:spp_personel,email',
+            'jawatan' => 'required|string|max:255',
+        ]);
+
+        SppPersonel::create([
+            'nama' => strtoupper($request->nama),
+            'email' => $request->email,
+            'jawatan' => strtoupper($request->jawatan),
+        ]);
+
+        return redirect()->route('pmo.senggara.personel.index')->with('success', 'Personel JDN baharu berjaya ditambah.');
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\SppPersonel  $personelJdn
+     * @return \Illuminate\View\View
+     */
+    public function edit(SppPersonel $personelJdn)
+    {
+        return view('pmo.senggara.personel.edit', compact('personelJdn'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\SppPersonel  $personelJdn
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function update(Request $request, SppPersonel $personelJdn)
+    {
+        $request->validate([
+            'nama' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:spp_personel,email,' . $personelJdn->id,
+            'jawatan' => 'required|string|max:255',
+        ]);
+
+        $personelJdn->update([
+            'nama' => strtoupper($request->nama),
+            'email' => $request->email,
+            'jawatan' => strtoupper($request->jawatan),
+        ]);
+
+        return redirect()->route('pmo.senggara.personel.index')->with('success', 'Maklumat Personel JDN berjaya dikemaskini.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\SppPersonel  $personelJdn
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function destroy(SppPersonel $personelJdn)
+    {
+        try {
+            $personelJdn->delete();
+            return redirect()->route('pmo.senggara.personel.index')->with('success', 'Personel JDN berjaya dihapus.');
+        } catch (\Exception $e) {
+            return back()->withErrors(['error' => 'Gagal menghapus rekod. Personel mungkin mempunyai data berkaitan.']);
+        }
+    }
+}
